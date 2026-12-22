@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import SolutionGrid from '../components/SolutionGrid.astro';
 import { company, overviewCards, proofPoints } from '../data/site';
 ---
 
@@ -11,7 +12,7 @@ import { company, overviewCards, proofPoints } from '../data/site';
   <main id="main-content">
       <section class="hero">
         <div class="hero-media" aria-hidden="true">
-          <img src="/images/hybrid-cloud-architecture.png" alt="" loading="eager" />
+          <img src="/images/hybrid-cloud-architecture.webp" srcset="/images/hybrid-cloud-architecture-small.webp 768w, /images/hybrid-cloud-architecture.webp 1536w" sizes="100vw" width="1536" height="1024" alt="" fetchpriority="high" />
         </div>
         <div class="hero-overlay"></div>
         <div class="hero-content">
@@ -19,26 +20,35 @@ import { company, overviewCards, proofPoints } from '../data/site';
           <h1><span class="heading-line">Cloud architecture</span><span class="heading-line">Hybrid connectivity</span><span class="heading-line">Reliable delivery</span></h1>
           <p class="hero-copy">
             {company.name} connects architecture with hands-on implementation across Azure, AWS,
-            OCI and your existing data centers. From network design and secure cloud foundations
-            to Kubernetes, Infrastructure as Code and CI/CD, build systems your team can operate.
+            OCI and your existing data centers. Reduce infrastructure costs, improve release reliability and secure cloud foundations,
+            without losing control of your existing systems.
           </p>
           <div class="hero-actions">
-            <a class="button primary" href="/contact/">Book an architecture call</a>
-            <a class="button secondary" href="/services/">View services</a>
+            <a class="button primary" href="/contact/">Discuss your project</a>
+            <a class="button secondary" href="/solutions/">Find a solution</a>
           </div>
           <a class="recovery-entry" href="/advisory/">
-            Need to resolve issues or improve delivery? Explore Technical Advisory <span aria-hidden="true">→</span>
+            Not sure what is causing the problem? Explore Technical Advisory <span aria-hidden="true">→</span>
           </a>
         </div>
         <div class="proof-strip" aria-label="Experience highlights">
           {proofPoints.map((point) => <span>{point}</span>)}
         </div>
       </section>
+      <section class="section overview solutions-home" id="solutions" aria-labelledby="home-solutions-title">
+        <div class="section-heading">
+          <p class="eyebrow">Business solutions</p>
+          <h2 id="home-solutions-title">Turn technical problems into practical improvements</h2>
+          <p>Choose the problem you want to solve. Start with an assessment, then decide what to implement.</p>
+        </div>
+        <SolutionGrid featured />
+        <div class="solution-index-link"><a class="button secondary" href="/solutions/">Explore all seven solutions →</a></div>
+      </section>
       <section class="section overview" aria-labelledby="overview-title">
         <div class="section-heading">
           <p class="eyebrow">Explore IT Band</p>
           <h2 id="overview-title">Find the expertise you need</h2>
-          <p>A short overview here. The detail where you need it.</p>
+          <p>Explore our technical capabilities, relevant experience and ways to work together.</p>
         </div>
         <div class="overview-grid">
           {overviewCards.map((card) => (
@@ -52,13 +62,5 @@ import { company, overviewCards, proofPoints } from '../data/site';
         </div>
       </section>
   </main>
-  <script>
-    // Keep existing bookmarked section links useful after the content moves to dedicated pages.
-    const previousSections = new Map([
-      ['#services', '/services/'], ['#recovery', '/advisory/'], ['#advisory', '/advisory/'],
-      ['#work', '/work/'], ['#approach', '/approach/'], ['#contact', '/contact/'],
-    ]);
-    const destination = previousSections.get(window.location.hash);
-    if (destination) window.location.replace(destination);
-  </script>
+  <script is:inline src="/scripts/legacy-home.js" defer></script>
 </SiteLayout>

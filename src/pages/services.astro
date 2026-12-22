@@ -9,19 +9,17 @@ import { company, cloudPlatforms, services } from '../data/site';
       <section class="section services" id="services" aria-labelledby="services-title">
         <div class="section-heading page-intro">
           <PageIntroHeading titleId="services-title" eyebrow="Services" mascot="whale">
-            From architecture decisions to production delivery
+            Technical capabilities for design and implementation
           </PageIntroHeading>
           <p>
-            Define the target architecture, connect cloud and on-prem networks, then implement
-            the platform and delivery model. Architecture, networking and DevOps are parts of
-            the same system, not separate handoffs.
-            <a class="inline-link" href="/advisory/">Need a tailored assessment or optimization? Explore Technical Advisory →</a>
+            Explore what we design, build and integrate. Choose a technical capability when
+            you already know the scope of work.
           </p>
         </div>
         <nav class="page-toc" aria-label="On this page">
           <a href="#expertise">Expertise</a>
           <a href="#clouds">Cloud platforms</a>
-          <a href="#problems">Problems we solve</a>
+          <a href="#problems">Choose by outcome</a>
         </nav>
         <div class="service-grid page-anchor" id="expertise" tabindex="-1">
           {services.map((service) => (
@@ -60,31 +58,9 @@ import { company, cloudPlatforms, services } from '../data/site';
         </div>
       </section>
       <section class="section problems" id="problems" aria-labelledby="problems-title">
-        <div class="section-heading">
-          <p class="eyebrow">Problems we solve</p>
-          <h2 id="problems-title">When cloud, legacy infrastructure and delivery pressure collide</h2>
-        </div>
-        <div class="problem-grid">
-          <article>
-            <span>01</span>
-            <h3>Cloud migration is stuck</h3>
-            <p>Old environments, unclear ownership and security constraints slow down the move to cloud.</p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>CI/CD exists, but releases still hurt</h3>
-            <p>Pipelines lack promotion flows, approvals, rollback strategy, policy checks and observability.</p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>Infrastructure is hard to change safely</h3>
-            <p>Terraform, state, imports, networking and secrets need structure before teams can move faster.</p>
-          </article>
-          <article>
-            <span>04</span>
-            <h3>Kubernetes needs an operating model</h3>
-            <p>Clusters are only useful when platform, security, ingress, logging and team workflows are clear.</p>
-          </article>
+        <div class="page-next">
+          <div><h2 id="problems-title">Know the problem, not the technical scope?</h2><p>Explore focused assessments and business outcomes instead of selecting individual technologies.</p></div>
+          <a class="button secondary" href="/solutions/">Explore business solutions</a>
         </div>
       </section>
   </main>

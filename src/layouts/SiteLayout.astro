@@ -7,8 +7,9 @@ interface Props {
   title: string;
   description: string;
   bodyClass?: string;
+  noindex?: boolean;
 }
-const { title, description, bodyClass = '' } = Astro.props;
+const { title, description, bodyClass = '', noindex = false } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const socialImageURL = new URL('/images/hybrid-cloud-architecture.png', Astro.site);
 ---
@@ -20,11 +21,12 @@ const socialImageURL = new URL('/images/hybrid-cloud-architecture.png', Astro.si
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {!noindex && <link rel="canonical" href={canonicalURL} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalURL} />
+    {!noindex && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:image" content={socialImageURL} />
     <title>{title}</title>
   </head>

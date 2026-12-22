@@ -1,88 +1,87 @@
 ---
-import '../styles/global.css';
+import SiteLayout from '../layouts/SiteLayout.astro';
 import { company } from '../data/site';
-import SiteHeader from '../components/SiteHeader.astro';
-import SiteFooter from '../components/SiteFooter.astro';
+import { solutions } from '../data/solutions';
 import PageIntroHeading from '../components/PageIntroHeading.astro';
-
-const pageTitle = `Project inquiry | ${company.name}`;
-const canonicalURL = new URL('/contact/', Astro.site);
-const description =
-  'Discuss cloud architecture, hybrid networking, technical assessment and optimization, or hourly and part-time DevOps consulting with IT Band.';
+const description = 'Contact IT Band about a cloud, security, cost, reliability or delivery challenge. Prepare an email inquiry without sending data through this site.';
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalURL} />
-    <title>{pageTitle}</title>
-  </head>
-  <body class="inquiry-page">
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <SiteHeader />
-
+<SiteLayout title={`Project inquiry | ${company.name}`} description={description} bodyClass="inquiry-page">
     <main class="inquiry-shell" id="main-content">
       <section class="inquiry-hero page-intro" aria-labelledby="inquiry-title">
         <PageIntroHeading titleId="inquiry-title" eyebrow="Start a conversation" mascot="relay">
-          Tell us what needs to be fixed, designed or delivered
+          Tell us what you want to improve
         </PageIntroHeading>
         <p>
-          Tell us about your Azure, AWS or OCI environment, architecture decisions, hybrid network
-          or on-prem integration. We can also discuss Kubernetes, Terraform, CI/CD and platform
-          engineering, a cross-discipline technical investigation, or hourly and part-time support.
-          The form opens an email draft so you can review the message before sending.
+          Describe your challenge and what a good outcome looks like. We can discuss the scope,
+          resources and next steps together. Prepare an email draft or contact us directly.
         </p>
       </section>
 
       <section class="inquiry-layout" aria-label="Project inquiry form">
-        <form class="inquiry-form" id="inquiry-form" data-recipient={company.email}>
+        <form class="inquiry-form" id="inquiry-form" data-recipient={company.email} method="post" action="/contact/">
+          <fieldset id="inquiry-fields" disabled>
+          <legend class="sr-only">Project details</legend>
           <div class="form-row">
             <label>
-              <span>Name</span>
-              <input name="name" type="text" autocomplete="name" required />
+              <span>Name (required)</span>
+              <input name="name" type="text" autocomplete="name" maxlength="100" required />
             </label>
             <label>
-              <span>Work email</span>
-              <input name="email" type="email" autocomplete="email" required />
-            </label>
-          </div>
-
-          <div class="form-row">
-            <label>
-              <span>Company / organization</span>
-              <input name="company" type="text" autocomplete="organization" />
-            </label>
-            <label>
-              <span>Preferred contact</span>
-              <input name="contact" type="text" placeholder="Email, phone, LinkedIn or Teams" />
+              <span>Work email (optional)</span>
+              <input name="email" type="email" autocomplete="email" maxlength="180" />
             </label>
           </div>
 
           <label>
-            <span>Topic</span>
+            <span>Topic (required)</span>
             <select name="topic" required>
               <option value="">Select the closest topic</option>
-              <option value="Technical assessment / optimization">Technical assessment / optimization</option>
-              <option value="Hourly / part-time DevOps support">Hourly / part-time DevOps support</option>
-              <option>Cloud architecture / landing zone</option>
-              <option>On-prem to cloud migration</option>
-              <option>Hybrid networking / VPN / DNS / connectivity</option>
-              <option>Kubernetes / platform engineering</option>
-              <option>CI/CD / GitOps / release automation</option>
-              <option>Terraform / Infrastructure as Code</option>
-              <option>Observability / reliability / security</option>
-              <option>Team extension / delivery support</option>
+              <optgroup label="Business outcome">
+                {solutions.map((solution) => <option value={solution.name} data-topic={solution.slug}>{solution.name}</option>)}
+              </optgroup>
+              <optgroup label="Known technical scope">
+                <option>Cloud architecture / landing zone</option>
+                <option>On-prem to cloud migration</option>
+                <option>Hybrid networking / VPN / DNS / connectivity</option>
+                <option>Kubernetes / platform engineering</option>
+                <option>CI/CD / GitOps / release automation</option>
+                <option>Terraform / Infrastructure as Code</option>
+                <option>Observability / reliability / security</option>
+              </optgroup>
+              <optgroup label="Other support">
+                <option value="Technical assessment / optimization">Independent technical advisory</option>
+                <option value="Hourly / part-time DevOps support">Hourly / part-time DevOps support</option>
+                <option>Team extension / delivery support</option>
+              </optgroup>
               <option>Not sure yet</option>
             </select>
           </label>
+
+          <label>
+            <span>Short problem summary (required)</span>
+            <textarea
+              name="summary"
+              maxlength="1200"
+              rows="5"
+              placeholder="What is the business or technical problem? What is painful today? What would a good outcome look like?"
+              required
+            ></textarea>
+          </label>
+
+          <details class="inquiry-optional">
+            <summary>Add company, scope and timing (optional)</summary>
+            <div class="inquiry-optional-fields">
+          <div class="form-row">
+            <label>
+              <span>Company / organization</span>
+              <input name="company" type="text" autocomplete="organization" maxlength="120" />
+            </label>
+            <label>
+              <span>Preferred contact</span>
+              <input name="contact" type="text" maxlength="120" placeholder="Email, phone, LinkedIn or Teams" />
+            </label>
+          </div>
 
           <label>
             <span>Preferred engagement</span>
@@ -92,6 +91,7 @@ const description =
               <option>Shape the solution: assessment and implementation options</option>
               <option>Implement together: plan and hands-on support</option>
               <option>Lead the delivery: scoped end-to-end implementation</option>
+              <option>Fractional architecture</option>
               <option>Hourly / part-time support</option>
               <option>Other architecture / delivery engagement</option>
             </select>
@@ -100,7 +100,7 @@ const description =
           <div class="form-row">
             <label>
               <span>Current environment</span>
-              <input name="environment" type="text" placeholder="Azure, OCI, AWS, VMware, on-prem, Kubernetes..." />
+              <input name="environment" type="text" maxlength="120" placeholder="Azure, OCI, AWS, VMware, on-prem, Kubernetes..." />
             </label>
             <label>
               <span>Timeline</span>
@@ -114,44 +114,43 @@ const description =
           </div>
 
           <label>
-            <span>Short problem summary</span>
-            <textarea
-              name="summary"
-              rows="7"
-              placeholder="What is the business or technical problem? What is painful today? What would a good outcome look like?"
-              required
-            ></textarea>
-          </label>
-
-          <label>
-            <span>Useful constraints</span>
+            <span>Useful constraints (optional)</span>
             <textarea
               name="constraints"
-              rows="4"
+              maxlength="600"
+              rows="3"
               placeholder="Security, compliance, network, legacy systems, internal teams, budget, deadlines, preferred cloud or tooling."
             ></textarea>
           </label>
 
+            </div>
+          </details>
           <div class="form-actions">
-            <button class="button primary" type="submit">Prepare message</button>
-            <a class="button secondary" href={`mailto:${company.email}`}>Email directly</a>
+            <button class="button primary" type="submit">Prepare email draft</button>
           </div>
-
-          <p class="form-note">
-            No data is stored by this static site. Submitting prepares an email draft on your device.
-            Describe the issue at a high level; do not include credentials, customer data or confidential logs.
-          </p>
+          </fieldset>
+          <noscript><p class="form-note">The draft tool requires JavaScript. You can email us directly using the link below.</p></noscript>
+          <p class="form-note">This site does not transmit form entries. Your chosen email app handles the draft and sending. Do not include passwords, customer data or confidential logs.</p>
+          <a class="inline-link" href={`mailto:${company.email}`}>Email us directly instead →</a>
+          <section class="inquiry-draft" id="inquiry-draft" aria-labelledby="draft-title" hidden>
+            <h2 id="draft-title" tabindex="-1">Your email draft</h2>
+            <p class="form-note">Nothing has been sent. Open this draft in your email app, or copy it into webmail.</p>
+            <label><span>Subject and message</span><textarea id="draft-text" rows="8" readonly></textarea></label>
+            <div class="form-actions">
+              <a class="button primary" id="open-draft" href={`mailto:${company.email}`}>Open email app</a>
+              <button class="button secondary" id="copy-draft" type="button">Copy message</button>
+            </div>
+            <p class="form-note" id="copy-status" role="status"></p>
+          </section>
         </form>
 
         <aside class="inquiry-aside">
           <h2>Good first conversation</h2>
           <ul>
             <li>Business goals and architecture decisions</li>
-            <li>Azure, AWS, OCI and on-prem dependencies</li>
-            <li>Network topology, security and delivery constraints</li>
             <li>What is blocked, risky or too slow today</li>
-            <li>Whether you need assessment, optimization, troubleshooting or implementation</li>
-            <li>Internal delivery team, access boundaries and preferred level of help</li>
+            <li>What your team needs to achieve</li>
+            <li>Scope, access, capacity and timing</li>
           </ul>
           <p class="form-note">This is not a 24/7 emergency response channel. For an active incident, follow your existing incident-response process first.</p>
           <div class="aside-contact">
@@ -161,46 +160,5 @@ const description =
         </aside>
       </section>
     </main>
-    <SiteFooter />
-
-    <script>
-      const form = document.querySelector('#inquiry-form');
-      const inquiryTopic = new URLSearchParams(window.location.search).get('topic');
-      const topicSelect = form?.querySelector('select[name="topic"]');
-      const engagementSelect = form?.querySelector('select[name="engagement"]');
-      if (topicSelect instanceof HTMLSelectElement) {
-        if (inquiryTopic === 'advisory' || inquiryTopic === 'recovery') topicSelect.value = 'Technical assessment / optimization';
-        if (inquiryTopic === 'devops') {
-          topicSelect.value = 'Hourly / part-time DevOps support';
-          if (engagementSelect instanceof HTMLSelectElement) engagementSelect.value = 'Hourly / part-time support';
-        }
-      }
-      form?.addEventListener('submit', (event) => {
-        event.preventDefault();
-        const data = new FormData(form);
-        const get = (key) => String(data.get(key) || '').trim();
-        const subject = `[IT Band inquiry] ${get('topic') || 'Architecture conversation'}`;
-        const body = [
-          `Name: ${get('name')}`,
-          `Email: ${get('email')}`,
-          `Company: ${get('company')}`,
-          `Preferred contact: ${get('contact')}`,
-          `Topic: ${get('topic')}`,
-          `Preferred engagement: ${get('engagement')}`,
-          `Current environment: ${get('environment')}`,
-          `Timeline: ${get('timeline')}`,
-          '',
-          'Short problem summary:',
-          get('summary'),
-          '',
-          'Useful constraints:',
-          get('constraints'),
-        ].join('\n');
-
-        const recipient = form.dataset.recipient || '';
-        const mailto = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        window.location.href = mailto;
-      });
-    </script>
-  </body>
-</html>
+    <script is:inline src="/scripts/contact.js" defer></script>
+</SiteLayout>

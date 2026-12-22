@@ -2,6 +2,7 @@
 import { company } from '../data/site';
 
 const links = [
+  { href: '/solutions/', label: 'Solutions' },
   { href: '/services/', label: 'Services' },
   { href: '/advisory/', label: 'Advisory' },
   { href: '/work/', label: 'Work' },
@@ -21,7 +22,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
   </a>
   <nav class="nav" aria-label="Main navigation">
     {links.map((link) => (
-      <a href={link.href} aria-current={currentPath === link.href.replace(/\/$/, '') ? 'page' : undefined}>
+      <a href={link.href} aria-current={(currentPath === link.href.replace(/\/$/, '') || (link.href === '/solutions/' && currentPath.startsWith('/solutions/'))) ? 'page' : undefined}>
         {link.label}
       </a>
     ))}
