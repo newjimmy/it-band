@@ -1,0 +1,16 @@
+---
+import { solutions } from '../data/solutions';
+interface Props { featured?: boolean }
+const { featured = false } = Astro.props;
+const items = featured ? solutions.slice(0, 3) : solutions;
+---
+<div class:list={["solution-grid", !featured && "solution-grid--all"]}>
+  {items.map((solution) => (
+    <a class="overview-card solution-card" href={`/solutions/${solution.slug}/`}>
+      <span class="overview-label">{solution.label}</span>
+      {featured ? <h3>{solution.name}</h3> : <h2>{solution.name}</h2>}
+      <p>{solution.summary}</p>
+      <span class="overview-action">Explore this solution <span aria-hidden="true">→</span></span>
+    </a>
+  ))}
+</div>

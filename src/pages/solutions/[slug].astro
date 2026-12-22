@@ -1,0 +1,54 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageIntroHeading from '../../components/PageIntroHeading.astro';
+import { company } from '../../data/site';
+import { solutions, type Solution } from '../../data/solutions';
+
+export function getStaticPaths() {
+  return solutions.map((solution) => ({ params: { slug: solution.slug }, props: { solution } }));
+}
+const { solution } = Astro.props as { solution: Solution };
+const inquiry = `/contact/?topic=${solution.slug}`;
+---
+<SiteLayout title={`${solution.name} | ${company.name}`} description={solution.summary} bodyClass="detail-page">
+  <main id="main-content" class="detail-main">
+    <section class="section services solution-detail" aria-labelledby="solution-title">
+      <div class="section-heading page-intro">
+        <nav class="solution-breadcrumb" aria-label="Breadcrumb"><a href="/solutions/">Business solutions</a> <span aria-hidden="true">/</span> {solution.name}</nav>
+        <PageIntroHeading titleId="solution-title" eyebrow={solution.name} mascot={solution.mascot}>{solution.headline}</PageIntroHeading>
+        <p>{solution.summary}</p>
+        <div class="solution-actions">
+          <a class="button primary" href={inquiry}>Discuss an assessment</a>
+          <a class="button secondary" href="#solution-scope">See what is included</a>
+        </div>
+      </div>
+      <div class="solution-next solution-pain">
+        <p class="eyebrow">Sound familiar?</p>
+        <h2>{solution.pain}</h2>
+      </div>
+      <div class="solution-detail-grid page-anchor" id="solution-scope">
+        <article class="service-card">
+          <p class="service-eyebrow">What we review</p>
+          <h2>Understand the current state</h2>
+          <ul>{solution.review.map((item) => <li>{item}</li>)}</ul>
+        </article>
+        <article class="service-card">
+          <p class="service-eyebrow">What you receive</p>
+          <h2>A practical decision and next steps</h2>
+          <ul>{solution.deliverables.map((item) => <li>{item}</li>)}</ul>
+        </article>
+      </div>
+      <div class="solution-next">
+        <p class="eyebrow">Relevant experience</p>
+        <p>{solution.evidence} <a class="inline-link" href="/work/">See technical experience →</a></p>
+        <h2>Choose your next step.</h2>
+        <p>Start with a focused assessment, or choose more hands-on support. <a class="inline-link" href="/approach/#engagement-models">Compare engagement models →</a></p>
+        {solution.note && <p class="form-note">{solution.note}</p>}
+        <div class="solution-actions">
+          <a class="button primary" href={inquiry}>Discuss your project</a>
+          <a class="button secondary" href="/solutions/">All business solutions</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

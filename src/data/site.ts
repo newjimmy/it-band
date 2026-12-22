@@ -6,7 +6,7 @@ export const company = {
 };
 
 export const proofPoints = [
-  '20+ years in IT',
+  '20+ years of professional IT experience',
   '10+ years DevOps, cloud and automation',
   'Azure, AWS and Oracle Cloud',
   'Kubernetes, Terraform and CI/CD',
@@ -23,9 +23,9 @@ export const overviewCards = [
   },
   {
     href: '/advisory/',
-    label: 'Assess, optimize & implement',
-    title: 'Technical Advisory & Optimization',
-    description: 'Find bottlenecks, resolve difficult issues and improve how systems are built and operated. From independent assessment to hands-on implementation.',
+    label: 'Independent investigation',
+    title: 'Technical Advisory',
+    description: 'Get an independent technical opinion on complex application, database and infrastructure questions.',
     action: 'Explore tailored engagements',
   },
   {
@@ -37,9 +37,9 @@ export const overviewCards = [
   },
   {
     href: '/approach/',
-    label: 'Flexible engagements',
+    label: 'Engagement models',
     title: 'Ways to Work Together',
-    description: 'Focused discovery, implementation, fractional architecture or hourly and part-time DevOps. Find the level of support that fits your team.',
+    description: 'Choose how much ownership and ongoing capacity you need, from assessment to implementation.',
     action: 'Choose an approach',
   },
 ];
@@ -73,8 +73,8 @@ export const services = [
     eyebrow: 'Architecture first',
     title: 'Cloud & Solution Architecture',
     summary:
-      'Turn business requirements and technical constraints into a practical target architecture across Azure, AWS, OCI and on-prem. Make security, resilience, cost and operational trade-offs explicit before implementation.',
-    deliverables: ['Current-state assessment and architecture review', 'Target architecture and decision records', 'Landing-zone and governance design', 'Migration roadmap and operating model'],
+      'Design cloud foundations and target architectures across Azure, AWS, OCI and on-prem, with explicit technical and operational trade-offs.',
+    deliverables: ['Target architecture and decision records', 'Landing-zone and governance design', 'Workload and environment design', 'Migration implementation plan'],
   },
   {
     eyebrow: 'Hybrid reality',
@@ -94,7 +94,7 @@ export const services = [
     eyebrow: 'Platform layer',
     title: 'Kubernetes & Platform Engineering',
     summary:
-      'Production-ready AKS, OKE, EKS and self-managed Kubernetes platforms with Helm, ingress, secrets, multi-tenancy and team enablement.',
+      'Design and implementation support for managed and self-managed Kubernetes, with Helm, ingress, secrets, multi-tenancy and team enablement.',
     deliverables: ['Cluster architecture', 'Helm delivery model', 'Ingress and secrets setup', 'Golden paths for teams'],
   },
   {
@@ -109,7 +109,7 @@ export const services = [
     title: 'Observability, Reliability & Security',
     summary:
       'Monitoring, logging, alerting, secrets, certificates and SLO practices for systems that must be operated under real production pressure.',
-    deliverables: ['Dashboards and alerts', 'Runbooks', 'Vault and Key Vault patterns', 'Audit-ready logging'],
+    deliverables: ['Dashboards and alerts', 'Runbooks', 'Vault and Key Vault patterns', 'Logging for audit evidence'],
   },
 ];
 
@@ -189,23 +189,21 @@ export const projectCategories = [
 ];
 
 export const advisoryFocus = [
-  { title: 'Delivery & automation', description: 'Streamline CI/CD, remove manual release steps and introduce repeatable infrastructure and application workflows.' },
-  { title: 'Performance & runtime', description: 'Investigate application, database and runtime bottlenecks. Agree measurable baselines before tuning or code changes.' },
-  { title: 'Reliability & troubleshooting', description: 'Trace recurring bugs, failing integrations and operational risks across application and infrastructure boundaries.' },
-  { title: 'Architecture & engineering practices', description: 'Review technical decisions, improve maintainability and implement practices that fit your systems and team.' },
+  { title: 'Application & database behavior', description: 'Determine whether performance or incorrect behavior originates in code, queries, data flows or runtime configuration.' },
+  { title: 'Integration dependencies', description: 'Trace failures across application interfaces and infrastructure boundaries when individual components appear healthy.' },
+  { title: 'Independent architecture opinion', description: 'Evaluate competing technical options, inherited design decisions and trade-offs before a major investment.' },
+  { title: 'Engineering effectiveness', description: 'Examine ownership boundaries and decision-making across disciplines when the cause of repeated technical difficulties is uncertain.' },
 ];
 
 export const recoveryLevels = [
   {
-    number: '01',
     title: 'Diagnose',
     scope: 'Independent assessment',
     outcome: 'Understand the current state, bottlenecks and highest-value improvements.',
     deliverables: ['Evidence-backed findings and known limitations', 'Risk and business-impact priorities', 'Practical recommendations and a decision briefing'],
-    engagement: 'Initial assessment target: 1-2 weeks',
+    engagement: 'Initial assessment target: 1–2 weeks',
   },
   {
-    number: '02',
     title: 'Shape the solution',
     scope: 'Diagnosis + implementation options',
     outcome: 'Choose a realistic route forward before committing to changes.',
@@ -213,7 +211,6 @@ export const recoveryLevels = [
     engagement: 'Assessment + an agreed planning phase',
   },
   {
-    number: '03',
     title: 'Implement together',
     scope: 'Diagnosis + plan + hands-on support',
     outcome: 'Give your team the expertise to execute the agreed plan.',
@@ -221,7 +218,6 @@ export const recoveryLevels = [
     engagement: 'Agreed hours or delivery milestones',
   },
   {
-    number: '04',
     title: 'Lead the delivery',
     scope: 'End-to-end delivery within an agreed scope',
     outcome: 'One technical lead from discovery through implementation and handover.',
@@ -238,18 +234,6 @@ export const recoverySteps = [
 ];
 
 export const engagementModels = [
-  {
-    title: 'Architecture & Network Discovery',
-    duration: '1-2 weeks',
-    description:
-      'Review current systems, network dependencies and business requirements. Leave with architecture options, identified risks and a prioritized implementation roadmap.',
-  },
-  {
-    title: 'Build / Modernization Engagement',
-    duration: '4-12 weeks',
-    description:
-      'Hands-on implementation of landing zones, CI/CD, Kubernetes, IaC, observability, security controls or hybrid connectivity.',
-  },
   {
     title: 'Fractional Cloud & Platform Architect',
     duration: 'Ongoing',

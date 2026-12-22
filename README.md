@@ -20,7 +20,7 @@ npm run build
 npm run preview
 ```
 
-Build output is generated in `dist/`.
+Build output is generated in `dist/`. Run `python3 scripts/verify_site.py` after the build to check links, headings, metadata, form topics, security policy compatibility and the sitemap. For a live local preview add `--base-url http://127.0.0.1:4321`.
 
 Every build first runs `npm run security`. It fails on any reported low, moderate,
 high or critical npm vulnerability, including transitive dependencies. Commit

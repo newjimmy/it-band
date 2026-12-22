@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /lab/
+Sitemap: https://it-band.net/sitemap.xml

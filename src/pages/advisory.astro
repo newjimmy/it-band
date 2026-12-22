@@ -1,32 +1,32 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageIntroHeading from '../components/PageIntroHeading.astro';
-import { company, advisoryFocus, recoveryLevels, recoverySteps } from '../data/site';
+import { company, advisoryFocus, recoverySteps } from '../data/site';
 ---
 
-<SiteLayout title={`Technical Advisory & Optimization | ${company.name}`} description="Tailored assessment, automation, performance optimization, troubleshooting and implementation across applications, cloud, networks and delivery workflows." bodyClass="detail-page">
+<SiteLayout title={`Technical Advisory | ${company.name}`} description="Independent technical investigation across applications, databases, infrastructure and engineering teams." bodyClass="detail-page">
   <main id="main-content" class="detail-main">
       <section class="section recovery" id="recovery" aria-labelledby="recovery-title">
         <div class="section-heading page-intro">
-          <PageIntroHeading titleId="recovery-title" eyebrow="Technical Advisory & Optimization" mascot="fox">
-            <span class="heading-line">Understand the system</span><span class="heading-line">Improve what matters</span>
+          <PageIntroHeading titleId="recovery-title" eyebrow="Technical Advisory" mascot="fox">
+            <span class="heading-line">Find the root cause</span><span class="heading-line">Make informed decisions</span>
           </PageIntroHeading>
           <p>
-            Slow releases, manual work, recurring bugs or performance bottlenecks do not always
-            need a crisis response. Get a coordinated assessment and a practical route to better
-            systems, from focused recommendations to approved implementation.
+            When the root cause is unclear or spans several disciplines, an independent
+            technical investigation connects evidence from applications, databases and
+            infrastructure. Get a reasoned recommendation before choosing a remedy.
           </p>
+          <a class="inline-link" href="/solutions/">Already know your main problem? Choose a focused solution →</a>
         </div>
         <nav class="page-toc" aria-label="On this page">
-  <a href="#recovery-levels">Engagement levels</a>
+  <a href="#advisory-focus">When to use advisory</a>
   <a href="#recovery-process">How it works</a>
   <a href="#recovery-access">Access & delivery</a>
 </nav>
 
-        <div class="problem-grid advisory-focus">
-          {advisoryFocus.map((area, index) => (
+        <div class="problem-grid advisory-focus" id="advisory-focus">
+          {advisoryFocus.map((area) => (
             <article>
-              <span>0{index + 1}</span>
               <h2>{area.title}</h2>
               <p>{area.description}</p>
             </article>
@@ -49,37 +49,16 @@ import { company, advisoryFocus, recoveryLevels, recoverySteps } from '../data/s
           </div>
         </div>
 
-        <div class="recovery-options-heading" id="recovery-levels">
-          <h2>Four ways to engage</h2>
-          <p>Start with clarity. Choose how far you want us involved.</p>
+        <div class="page-next" id="recovery-levels">
+          <div><h3>Choose how much support you need</h3><p>From independent diagnosis to hands-on delivery, or ongoing part-time expertise.</p></div>
+          <a class="button secondary" href="/approach/#engagement-models">Explore engagement models</a>
         </div>
-        <div class="recovery-grid">
-          {recoveryLevels.map((level) => (
-            <article class="recovery-card">
-              <div class="recovery-card-top">
-                <span class="recovery-number">{level.number}</span>
-                <p>{level.scope}</p>
-              </div>
-              <h3>{level.title}</h3>
-              <p class="recovery-outcome">{level.outcome}</p>
-              <ul>{level.deliverables.map((item) => <li>{item}</li>)}</ul>
-              <p class="recovery-engagement">{level.engagement}</p>
-            </article>
-          ))}
-        </div>
-        <p class="recovery-scope-note">
-          The 1-2 week assessment is a planning target for a focused scope once agreed access
-          is available, not a guaranteed resolution time. Scope, specialist capacity, fees,
-          schedule and deliverables are agreed upfront. Each next phase needs your approval;
-          the findings remain useful even if you implement them with another team.
-        </p>
 
         <div class="recovery-process" id="recovery-process" aria-labelledby="recovery-process-title">
           <h2 id="recovery-process-title">A clear process, with decision points</h2>
           <ol>
-            {recoverySteps.map((step, index) => (
+            {recoverySteps.map((step) => (
               <li>
-                <span class="process-number" aria-hidden="true">0{index + 1}</span>
                 <h3>{step.title}</h3>
                 <p>{step.description}</p>
               </li>
@@ -98,7 +77,7 @@ import { company, advisoryFocus, recoveryLevels, recoverySteps } from '../data/s
             </p>
           </div>
           <div>
-            <a class="button primary" href="/contact/?topic=advisory">Discuss your improvement goals</a>
+            <a class="button primary" href="/contact/?topic=advisory">Discuss an independent review</a>
             <p class="recovery-service-note">
               A scoped consulting engagement, not a 24/7 emergency response service.
               For an active outage or suspected breach, use your existing incident-response

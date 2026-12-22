@@ -173,6 +173,13 @@ const glow = `${instance}-glow`;
   @keyframes rover-arm { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(6deg); } }
   @keyframes rover-scan { 0%,100% { transform: translateY(-4px); opacity: 0.55; } 50% { transform: translateY(4px); opacity: 1; } }
   @keyframes rover-track { to { stroke-dashoffset: -44; } }
+  /* A brief welcome animation, then a calm static illustration on published pages. */
+  :global(.detail-page:not(.mascot-lab)) .tech-mascot :is(g, path, circle, ellipse, rect),
+  :global(.inquiry-page) .tech-mascot :is(g, path, circle, ellipse, rect) {
+    animation-iteration-count: 1;
+    animation-duration: 4s;
+    animation-delay: 0s;
+  }
   :global(.mascot-motion-paused) .tech-mascot :is(g, path, circle, ellipse, rect) { animation-play-state: paused !important; }
   @media (prefers-reduced-motion: reduce) {
     .tech-mascot :is(g, path, circle, ellipse, rect) { animation: none !important; }

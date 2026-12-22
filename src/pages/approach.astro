@@ -1,34 +1,55 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PageIntroHeading from '../components/PageIntroHeading.astro';
-import { company, engagementModels } from '../data/site';
+import { company, engagementModels, recoveryLevels } from '../data/site';
 ---
 
-<SiteLayout title={`Ways to Work Together | ${company.name}`} description="Discovery, delivery, fractional architecture and hourly or part-time DevOps consulting with clear scope, budgets and decision points." bodyClass="detail-page">
+<SiteLayout title={`Ways to Work Together | ${company.name}`} description="Choose the scope of a project engagement or ongoing fractional architecture and part-time DevOps support." bodyClass="detail-page">
   <main id="main-content" class="detail-main">
       <section class="section approach" id="approach" aria-labelledby="approach-title">
         <div class="section-heading page-intro">
           <PageIntroHeading titleId="approach-title" eyebrow="Engagement models" mascot="octopus">
-            Start with clarity, then build what can be operated
+            Choose the right level of involvement
           </PageIntroHeading>
         </div>
         <nav class="page-toc" aria-label="On this page">
-          <a href="#engagement-models">Engagement models</a>
+          <a href="#engagement-models">Defined projects</a>
+          <a href="#ongoing-support">Ongoing expertise</a>
           <a href="#working-together">Working together</a>
         </nav>
-        <div class="engagement-grid page-anchor" id="engagement-models" tabindex="-1">
-          {engagementModels.map((model) => (
-            <article>
-              <p>{model.duration}</p>
-              <h2>{model.title}</h2>
-              <span>{model.description}</span>
+        <div class="recovery-options-heading page-anchor" id="engagement-models" tabindex="-1">
+          <h2>Defined projects</h2>
+          <p>Choose the scope that fits your project and the capacity your team already has.</p>
+        </div>
+        <div class="recovery-grid">
+          {recoveryLevels.map((level) => (
+            <article class="recovery-card">
+              <div class="recovery-card-top">
+                <p>{level.scope}</p>
+              </div>
+              <h3>{level.title}</h3>
+              <p class="recovery-outcome">{level.outcome}</p>
+              <ul>{level.deliverables.map((item) => <li>{item}</li>)}</ul>
+              <p class="recovery-engagement">{level.engagement}</p>
             </article>
           ))}
         </div>
-        <div class="engagement-footer">
-          <p>Need expertise without a full project? Choose an agreed hourly budget or part-time capacity. Project timelines are indicative and confirmed after scoping.</p>
-          <a class="inline-link" href="/contact/?topic=devops">Discuss hourly or part-time support →</a>
+        <p class="recovery-scope-note">An initial focused assessment may take 1–2 weeks; a scoped build or modernization may target 4–12 weeks. Timelines depend on access, scope and capacity, and are not guarantees.</p>
+        <div class="recovery-options-heading page-anchor" id="ongoing-support" tabindex="-1">
+          <h2>Ongoing expertise</h2>
+          <p>Reserve capacity when you need senior engineering support rather than a fixed project.</p>
         </div>
+        <div class="engagement-grid engagement-grid--ongoing">
+          {engagementModels.map((model) => (
+            <article>
+              <p>{model.duration}</p>
+              <h3>{model.title}</h3>
+              <span>{model.description}</span>
+              <a class="inline-link" href={model.title.startsWith("Fractional") ? "/contact/?topic=fractional" : "/contact/?topic=devops"}>Discuss this option →</a>
+            </article>
+          ))}
+        </div>
+
       </section>
       <section class="section approach-next" id="working-together" aria-labelledby="approach-next-title">
         <div class="section-heading wide">
@@ -37,8 +58,8 @@ import { company, engagementModels } from '../data/site';
           <p>Start with a conversation about the problem, your constraints and the outcome you need. Confirm deliverables, access, capacity and budget before work begins. Continue with a separate phase only when it makes sense for your team.</p>
         </div>
         <div class="page-next">
-          <div><h3>Need a tailored improvement engagement?</h3><p>Explore four levels of support, from independent assessment to scoped implementation.</p></div>
-          <a class="button secondary" href="/advisory/">Explore Technical Advisory</a>
+          <div><h3>Ready to discuss scope and capacity?</h3><p>Tell us what you need and how you prefer to work.</p></div>
+          <a class="button primary" href="/contact/">Discuss an engagement</a>
         </div>
       </section>
   </main>
